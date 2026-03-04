@@ -1,0 +1,15 @@
+package com.techcode.userinfo.repository;
+
+import com.techcode.userinfo.entity.UserEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface UserRepository extends JpaRepository<UserEntity, String> {
+
+    @Query(value = "select * from user_entity where user_id = :userId", nativeQuery = true)
+    Optional<UserEntity> fetchUserById(String userId);
+}
